@@ -1,0 +1,77 @@
+{
+  "name": "github-actions-learning",
+  "version": "1.0.0",
+  "description": "A comprehensive 30-day GitHub Actions learning repository with practical examples",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "lint": "eslint src/ --ext .js",
+    "lint:fix": "eslint src/ --ext .js --fix",
+    "build": "echo 'Building project...' && mkdir -p dist && cp src/*.js dist/",
+    "clean": "rm -rf dist coverage node_modules/.cache"
+  },
+  "keywords": [
+    "github-actions",
+    "ci-cd",
+    "automation",
+    "learning",
+    "tutorial"
+  ],
+  "author": "GitHub Actions Learner",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "eslint": "^8.57.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/**/*.test.js"
+    ],
+    "coverageDirectory": "coverage",
+    "coverageReporters": [
+      "text",
+      "lcov",
+      "html"
+    ]
+  },
+  "eslintConfig": {
+    "env": {
+      "browser": true,
+      "es2021": true,
+      "node": true,
+      "jest": true
+    },
+    "extends": [
+      "eslint:recommended"
+    ],
+    "parserOptions": {
+      "ecmaVersion": 12,
+      "sourceType": "module"
+    },
+    "rules": {
+      "indent": [
+        "error",
+        2
+      ],
+      "linebreak-style": [
+        "error",
+        "unix"
+      ],
+      "quotes": [
+        "error",
+        "single"
+      ],
+      "semi": [
+        "error",
+        "always"
+      ],
+      "no-unused-vars": "warn",
+      "no-console": "off"
+    }
+  }
+}
+

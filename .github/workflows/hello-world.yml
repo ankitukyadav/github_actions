@@ -1,0 +1,28 @@
+name: Hello World Workflow
+
+# This workflow runs when code is pushed to main branch
+on:
+  push:
+    branches: [ main ]
+  # Also allow manual triggering
+  workflow_dispatch:
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Say Hello
+      run: echo "Hello, GitHub Actions! 🚀"
+      
+    - name: Show date and time
+      run: date
+      
+    - name: Show system information
+      run: |
+        echo "Runner OS: ${{ runner.os }}"
+        echo "GitHub Actor: ${{ github.actor }}"
+        echo "Repository: ${{ github.repository }}"
+        echo "Event: ${{ github.event_name }}"
+        echo "Workflow run number: ${{ github.run_number }}"
+
